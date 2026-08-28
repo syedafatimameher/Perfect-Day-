@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Kind of Day 🦋</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF6EC; --pink:#F6C9D6; --pink-deep:#EFA9BE; --blue:#C7E2F2; --lavender:#DCD2F2; --purple:#CBB8E8;
+    --sage:#C9DFC5; --mint:#BFEBDD; --aqua:#BEE3EE; --yellow:#FBEAAE; --peach:#F8D2B4; --coral:#F6B8A2;
+    --ink:#4A3F4E; --ink-soft:#8B7F92; --white:#FFFFFF; --accent:#EFA9BE;
+    --shadow: 0 10px 30px rgba(74,63,78,0.10); --shadow-sm: 0 4px 14px rgba(74,63,78,0.08);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{ font-family:'Quicksand', sans-serif; color:var(--ink); background: linear-gradient(160deg, var(--cream) 0%, #FDF1E7 40%, var(--cream) 100%); min-height:100vh; overflow-x:hidden; position:relative; }
+  h1,h2,h3,.display{ font-family:'Fredoka', sans-serif; font-weight:600; margin:0; }
+  .bg-sticker{ position:absolute; opacity:0.6; pointer-events:none; animation: float 7s ease-in-out infinite; z-index:0; font-size:26px; }
+  @keyframes float{ 0%,100%{ transform: translateY(0px) rotate(0deg);} 50%{ transform: translateY(-14px) rotate(6deg);} }
+  @keyframes pop{ 0%{ transform:scale(1);} 40%{ transform:scale(1.06);} 100%{ transform:scale(1);} }
+  @keyframes glow{ 0%,100%{ box-shadow:0 0 0 rgba(239,169,190,0);} 50%{ box-shadow:0 0 18px rgba(239,169,190,0.55);} }
+  @media (prefers-reduced-motion: reduce){ .bg-sticker,.float{ animation:none !important;} *{ transition:none !important;} }
+
+  .app{ max-width:660px; margin:0 auto; padding:26px 20px 60px; position:relative; z-index:1; min-height:100vh; display:flex; flex-direction:column; }
+  .screen{ display:none; flex:1; flex-direction:column; }
+  .screen.active{ display:flex; animation: fadeIn 0.5s ease; }
+  @keyframes fadeIn{ from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+  .brand{ text-align:center; font-size:0.82rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:6px; font-weight:600; }
+
+  .top-journey{ display:flex; justify-content:center; flex-wrap:wrap; gap:4px 10px; font-size:0.66rem; color:var(--ink-soft); margin-bottom:16px; }
+  .top-journey span{ padding:3px 2px; }
+  .top-journey span.on{ color:var(--pink-deep); font-weight:800; }
+  .top-journey span.done{ color:var(--ink); }
+
+  .btn{ font-family:'Fredoka', sans-serif; font-weight:600; font-size:1rem; border:none; cursor:pointer; border-radius:999px; padding:15px 30px;
+    background: linear-gradient(135deg, var(--pink) 0%, var(--pink-deep) 100%); color:#fff; box-shadow: 0 8px 20px rgba(239,169,190,0.5); transition: transform .15s, box-shadow .15s; }
+  .btn:hover{ transform: translateY(-2px); }
+  .btn:active{ transform: translateY(0) scale(.98); }
+  .btn.secondary{ background:var(--white); color:var(--ink); box-shadow:var(--shadow-sm); }
+  .btn.small{ padding:10px 18px; font-size:0.85rem; }
+  .btn.ghost{ background:transparent; color:var(--ink-soft); box-shadow:none; text-decoration:underline; padding:8px 10px; }
+  .btn-row{ display:flex; gap:12px; flex-wrap:wrap; justify-content:center; }
+  input.text-input{ font-family:'Quicksand',sans-serif; font-size:1.1rem; font-weight:600; text-align:center; padding:16px 20px; border-radius:16px; border:2px solid var(--pink); background:var(--white); color:var(--ink); width:100%; max-width:320px; }
+  input.text-input:focus{ outline:none; border-color:var(--pink-deep); }
+
+  #screen-name, #screen-greeting{ align-items:center; justify-content:center; text-align:center; gap:18px; }
+  .intro-badge{ background:var(--white); border-radius:999px; padding:8px 18px; font-size:0.8rem; font-weight:600; color:var(--pink-deep); box-shadow:var(--shadow-sm); }
+  .intro-title{ font-size:2.2rem; line-height:1.18; }
+  .intro-sub{ font-size:1.0rem; color:var(--ink-soft); max-width:440px; line-height:1.5; }
+  .arc-hero{ width:100%; max-width:340px; margin:2px auto; }
+  .tagline{ font-family:'Fredoka',sans-serif; font-size:0.95rem; color:var(--ink-soft); }
+
+  #screen-quiz{ gap:16px; }
+  .quiz-top{ display:flex; flex-direction:column; gap:10px; }
+  .quiz-section-label{ font-size:0.8rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent); text-align:center; transition:color .3s; }
+  .progress-track{ width:100%; height:10px; background:var(--white); border-radius:999px; overflow:hidden; box-shadow: inset 0 2px 4px rgba(74,63,78,0.08); }
+  .progress-fill{ height:100%; background:var(--accent); border-radius:999px; transition: width .4s, background .3s; }
+  .progress-count{ text-align:center; font-size:0.78rem; color:var(--ink-soft); }
+  .journey-track{ display:flex; justify-content:space-between; font-size:0.7rem; color:var(--ink-soft); padding:0 2px; }
+  .journey-track span.on{ color:var(--accent); font-weight:700; }
+
+  .question-card{ background:var(--white); border-radius:26px; padding:30px 24px; box-shadow:var(--shadow); text-align:center; flex:1; display:flex; flex-direction:column; justify-content:center; gap:18px; }
+  .question-prompt{ font-family:'Fredoka',sans-serif; font-size:1.25rem; line-height:1.4; }
+  .options{ display:flex; flex-direction:column; gap:11px; }
+  .option-btn{ font-family:'Quicksand',sans-serif; font-weight:600; font-size:0.95rem; text-align:left; padding:15px 18px; border-radius:16px; border:2px solid transparent; background:var(--cream); color:var(--ink); cursor:pointer; transition: all .15s; }
+  .option-btn:hover{ border-color:var(--accent); background:#FFF9F3; transform: translateX(3px); }
+  .option-btn.chosen{ border-color:var(--accent); background:var(--pink); animation: pop .35s ease, glow 1s ease 1; }
+  .quiz-nav{ display:flex; justify-content:space-between; align-items:center; }
+
+  #screen-loading{ align-items:center; justify-content:center; text-align:center; gap:16px; }
+  .spin-doodle{ width:60px; height:60px; animation: spin 2.2s linear infinite; }
+  @keyframes spin{ to{ transform: rotate(360deg);} }
+
+  #screen-results,#screen-growth,#screen-perfectday,#screen-careers,#screen-match{ gap:20px; }
+  .result-hero{ background: linear-gradient(135deg, var(--lavender), var(--blue)); border-radius:28px; padding:28px 22px; text-align:center; box-shadow:var(--shadow); }
+  .mbti-pill{ display:inline-block; background:var(--white); padding:6px 16px; border-radius:999px; font-family:'Fredoka',sans-serif; font-weight:700; letter-spacing:0.04em; color:var(--pink-deep); font-size:0.95rem; margin-bottom:6px; }
+  .mbti-fullname{ font-size:0.85rem; color:var(--ink-soft); margin-bottom:12px; }
+  .archetype-name{ font-size:1.55rem; margin-bottom:8px; }
+  .archetype-desc{ color:var(--ink); opacity:.85; max-width:460px; margin:0 auto; line-height:1.55; }
+  .quiz-signal-note{ font-size:0.75rem; color:var(--ink-soft); margin-top:10px; font-style:italic; }
+
+  .section-card{ background:var(--white); border-radius:24px; padding:22px 20px; box-shadow:var(--shadow-sm); }
+  .section-title{ font-size:1.08rem; margin-bottom:14px; display:flex; align-items:center; gap:8px; }
+  .dim-row{ display:flex; align-items:center; gap:12px; margin-bottom:13px; }
+  .dim-icon{ width:22px; height:22px; flex-shrink:0; color:var(--pink-deep); }
+  .dim-info{ flex:1; }
+  .dim-label-row{ display:flex; justify-content:space-between; font-size:0.84rem; font-weight:600; margin-bottom:5px; }
+  .dim-bar-track{ height:9px; background:var(--cream); border-radius:999px; overflow:hidden; }
+  .dim-bar-fill{ height:100%; border-radius:999px; background: linear-gradient(90deg, var(--sage), var(--blue)); transition: width .8s ease; }
+  .why-text{ line-height:1.65; font-size:0.93rem; }
+  .why-text b{ color:var(--pink-deep); }
+
+  .extras-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .extra-card{ background:var(--cream); border-radius:18px; padding:15px; }
+  .extra-title{ font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; font-weight:700; color:var(--pink-deep); margin-bottom:5px; }
+  .extra-body{ font-size:0.86rem; line-height:1.45; }
+  @media (max-width:480px){ .extras-grid{ grid-template-columns:1fr; } }
+
+  .career-card{ background:var(--cream); border-radius:18px; padding:15px 17px; margin-bottom:11px; }
+  .career-name-row{ display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px; }
+  .career-name{ font-family:'Fredoka',sans-serif; font-weight:600; font-size:1rem; }
+  .career-cat{ font-size:0.68rem; background:var(--white); padding:3px 10px; border-radius:999px; color:var(--ink-soft); font-weight:600; white-space:nowrap; }
+  .career-field{ font-size:0.83rem; margin-top:4px; line-height:1.5; }
+  .career-field b{ color:var(--pink-deep); }
+  .disclaimer{ font-size:0.78rem; color:var(--ink-soft); margin-top:12px; line-height:1.5; }
+
+  .cat-tabs{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+  .cat-tab{ font-size:0.76rem; font-weight:700; padding:7px 14px; border-radius:999px; background:var(--white); color:var(--ink-soft); cursor:pointer; border:2px solid transparent; }
+  .cat-tab.active{ border-color:var(--pink-deep); color:var(--pink-deep); background:#FFF6F9; }
+  .lib-career{ background:var(--white); border-radius:14px; padding:12px 14px; margin-bottom:10px; cursor:pointer; }
+  .lib-career-name{ font-weight:700; font-size:0.92rem; display:flex; justify-content:space-between; }
+  .lib-career-detail{ display:none; margin-top:8px; font-size:0.84rem; line-height:1.5; }
+  .lib-career.open .lib-career-detail{ display:block; }
+
+  /* growth map */
+  .growth-card{ border-radius:20px; padding:18px 18px; margin-bottom:14px; }
+  .growth-title{ font-family:'Fredoka',sans-serif; font-weight:600; font-size:1.02rem; margin-bottom:6px; }
+  .growth-body{ font-size:0.9rem; line-height:1.5; margin-bottom:10px; }
+  .growth-challenge{ font-size:0.85rem; background:rgba(255,255,255,0.7); border-radius:12px; padding:10px 12px; font-weight:600; }
+
+  /* day flowchart */
+  .flow-wrap{ display:flex; flex-direction:column; align-items:center; }
+  .flow-node{ width:100%; background:var(--white); border-radius:20px; padding:16px 18px; box-shadow:var(--shadow-sm); cursor:pointer; transition: transform .15s; border:2px solid transparent; }
+  .flow-node:hover{ transform: translateY(-2px); }
+  .flow-node.open{ border-color:var(--accent); }
+  .flow-node-head{ display:flex; align-items:center; gap:12px; }
+  .flow-emoji{ font-size:1.5rem; width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .flow-stage{ font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; font-weight:700; color:var(--ink-soft); }
+  .flow-text{ font-size:0.93rem; line-height:1.45; margin-top:2px; }
+  .flow-tag{ display:none; font-size:0.76rem; color:var(--pink-deep); margin-top:8px; font-weight:600; }
+  .flow-node.open .flow-tag{ display:block; }
+  .flow-connector{ font-size:1.1rem; color:var(--ink-soft); margin:2px 0; }
+
+  .quote-card{ border-radius:22px; padding:22px; text-align:center; font-family:'Fredoka',sans-serif; font-size:1.02rem; line-height:1.5; box-shadow:var(--shadow-sm); background: linear-gradient(135deg, var(--sage), var(--yellow)); }
+
+  .modal-overlay{ position:fixed; inset:0; background:rgba(74,63,78,0.45); display:none; align-items:center; justify-content:center; z-index:50; padding:20px; }
+  .modal-overlay.active{ display:flex; }
+  .modal-box{ background:var(--white); border-radius:24px; padding:24px; max-width:480px; width:100%; max-height:80vh; overflow-y:auto; box-shadow:var(--shadow); }
+  .modal-q-item{ padding:12px 8px; border-bottom:1px solid var(--cream); cursor:pointer; }
+  .modal-q-item:hover{ background:var(--cream); border-radius:10px; }
+  .modal-q-prompt{ font-weight:700; font-size:0.88rem; margin-bottom:4px; }
+  .modal-q-answer{ font-size:0.82rem; color:var(--ink-soft); }
+  .modal-options .option-btn{ margin-bottom:8px; }
+
+  .vs-row{ display:flex; align-items:center; justify-content:center; gap:16px; margin-bottom:6px; }
+  .vs-name{ font-family:'Fredoka',sans-serif; font-size:1.05rem; }
+  .compare-row{ display:flex; align-items:center; gap:10px; margin-bottom:13px; }
+  .compare-label{ width:118px; font-size:0.8rem; font-weight:700; flex-shrink:0; }
+  .compare-bars{ flex:1; display:flex; flex-direction:column; gap:4px; }
+  .compare-bar-track{ height:8px; background:var(--cream); border-radius:999px; overflow:hidden; }
+  .compare-bar-fill-a{ height:100%; background:var(--pink-deep); }
+  .compare-bar-fill-b{ height:100%; background:var(--aqua); }
+
+  canvas#shareCanvas{ max-width:100%; border-radius:20px; box-shadow:var(--shadow); }
+  @media (max-width:480px){ .intro-title{ font-size:1.85rem; } .question-card{ padding:22px 16px; } }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- NAME -->
+  <section id="screen-name" class="screen active">
+    <span class="bg-sticker" style="top:8%; left:6%;">🌞</span>
+    <span class="bg-sticker" style="top:16%; right:8%; animation-delay:1s;">🦋</span>
+    <span class="bg-sticker" style="bottom:14%; left:10%; animation-delay:2s;">🎀</span>
+    <span class="bg-sticker" style="bottom:8%; right:12%; animation-delay:.6s;">🫧</span>
+    <div class="brand">My Kind of Day 🦋</div>
+    <div class="intro-badge">✨ Before we begin...</div>
+    <h1 class="intro-title">What should we call you?</h1>
+    <p class="intro-sub">Your name personalizes the whole experience and appears on your final shareable card.</p>
+    <input type="text" class="text-input" id="nameInput" placeholder="Type your name or nickname" maxlength="18" onkeydown="if(event.key==='Enter') submitName()">
+    <button class="btn" onclick="submitName()">Continue →</button>
+  </section>
+
+  <!-- GREETING -->
+  <section id="screen-greeting" class="screen">
+    <span class="bg-sticker" style="top:10%; left:8%;">🌈</span>
+    <span class="bg-sticker" style="bottom:16%; right:10%; animation-delay:1.2s;">🍓</span>
+    <span class="bg-sticker" style="top:14%; right:10%; animation-delay:.8s;">🧸</span>
+    <div class="intro-badge">🦋 Welcome</div>
+    <h1 class="intro-title" id="greetTitle">Hey! Let's find your kind of day. 🦋</h1>
+    <div class="arc-hero" id="heroArc"></div>
+    <p class="intro-sub">Answer 15 playful scenarios about how you naturally behave, decide, create, and connect &mdash; nothing here is obvious, just answer like yourself.</p>
+    <p class="tagline">"Your choices shape your personality. Your personality shapes your kind of day."</p>
+    <button class="btn" onclick="startQuiz()">Start My Journey →</button>
+    <p class="intro-sub" style="font-size:0.8rem;">Takes about 3 minutes</p>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="screen-quiz" class="screen">
+    <div class="quiz-top">
+      <div class="quiz-section-label" id="sectionLabel">🌅 Morning</div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%;"></div></div>
+      <div class="progress-count" id="progressCount">Question 1 of 15</div>
+      <div class="journey-track" id="journeyTrack"></div>
+    </div>
+    <div class="question-card">
+      <div class="question-prompt" id="questionPrompt"></div>
+      <div class="options" id="optionsWrap"></div>
+    </div>
+    <div class="quiz-nav">
+      <button class="btn ghost" id="backBtn" onclick="prevQuestion()">← Back</button>
+      <span></span>
+    </div>
+  </section>
+
+  <!-- LOADING -->
+  <section id="screen-loading" class="screen">
+    <svg class="spin-doodle" viewBox="0 0 24 24" fill="none" stroke="var(--pink-deep)" stroke-width="1.5" stroke-linejoin="round"><path d="M12 2l1.8 4.6L18.5 8l-4.2 2.4L12 15l-2.3-4.6L5.5 8l4.7-1.4z"/></svg>
+    <h2 class="display" style="font-size:1.15rem; text-align:center;" id="loadingText">Reading your day back to you...</h2>
+    <p class="intro-sub" style="text-align:center;">Weighing your answers across thirteen personality dimensions.</p>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="screen-results" class="screen">
+    <div class="top-journey" id="journeyResults"></div>
+    <div class="result-hero">
+      <div class="mbti-pill" id="mbtiPill">ENFP</div>
+      <div class="mbti-fullname" id="mbtiFullname"></div>
+      <h2 class="archetype-name" id="archetypeName">The Creative Explorer</h2>
+      <p class="archetype-desc" id="archetypeDesc"></p>
+      <p class="quiz-signal-note">This is a game-based, MBTI-inspired result &mdash; not an official psychological assessment.</p>
+    </div>
+
+    <div class="section-card">
+      <h3 class="section-title">📊 Your Quiz Signals</h3>
+      <div id="dimensionsWrap"></div>
+    </div>
+
+    <div class="section-card">
+      <h3 class="section-title">💡 What Makes You, You?</h3>
+      <div class="why-text" id="whyText"></div>
+    </div>
+
+    <div class="section-card">
+      <h3 class="section-title">🧩 More About Your Profile</h3>
+      <div class="extras-grid" id="extrasGrid"></div>
+    </div>
+
+    <div class="section-card">
+      <h3 class="section-title">🧭 Career Areas to Explore</h3>
+      <div id="careerTop"></div>
+      <p class="disclaimer">These are exploration suggestions based on your quiz signals &mdash; not predictions or instructions about what career you should choose.</p>
+      <div class="btn-row" style="margin-top:10px;"><button class="btn secondary small" onclick="openCareerLibrary()">See More Careers →</button></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn ghost small" onclick="openChangeOne('results')">✏️ Change One Choice</button>
+    </div>
+    <div class="btn-row">
+      <button class="btn" onclick="showGrowthMap()">🌱 See My Growth Map →</button>
+    </div>
+  </section>
+
+  <!-- CAREER LIBRARY -->
+  <section id="screen-careers" class="screen">
+    <div class="brand">Career Explorer</div>
+    <h2 style="text-align:center; font-size:1.4rem;">Browse every category</h2>
+    <div class="cat-tabs" id="catTabs"></div>
+    <div id="catList"></div>
+    <div class="btn-row"><button class="btn secondary" onclick="goTo('screen-results')">← Back to My Results</button></div>
+  </section>
+
+  <!-- GROWTH MAP -->
+  <section id="screen-growth" class="screen">
+    <div class="top-journey" id="journeyGrowth"></div>
+    <div class="brand">Your Growth Map 🌱</div>
+    <h2 style="text-align:center; font-size:1.4rem;">Your Growth Opportunities</h2>
+    <p class="intro-sub" style="text-align:center; margin:0 auto;">Nothing here means something is wrong with you &mdash; just a few places where a little stretch could open new doors.</p>
+    <div id="growthCards"></div>
+    <div class="btn-row">
+      <button class="btn ghost small" onclick="openChangeOne('growth')">✏️ Change One Choice</button>
+    </div>
+    <div class="btn-row">
+      <button class="btn" onclick="showPerfectDay()">🌈 See How I Should Spend My Day →</button>
+    </div>
+  </section>
+
+  <!-- DAY FLOWCHART -->
+  <section id="screen-perfectday" class="screen">
+    <div class="top-journey" id="journeyDay"></div>
+    <div class="brand">My Kind of Day 🦋</div>
+    <h2 style="text-align:center; font-size:1.4rem;" id="perfectDayTitle">How Should You Spend Your Day?</h2>
+    <p class="intro-sub" style="text-align:center; margin:4px auto 6px;">Tap any stop on the flow to see what it's built around.</p>
+
+    <div class="flow-wrap" id="flowWrap"></div>
+
+    <div class="quote-card" id="quoteCard" style="margin-top:16px;"></div>
+
+    <div class="btn-row">
+      <button class="btn ghost small" onclick="openChangeOne('perfectday')">✏️ Change One Choice</button>
+    </div>
+    <div class="btn-row">
+      <button class="btn" onclick="renderShareCard()">🎴 Create My Share Card</button>
+    </div>
+    <div class="btn-row">
+      <button class="btn secondary" onclick="startFriendMatch()">🤝 Match With a Friend</button>
+    </div>
+    <div class="btn-row">
+      <button class="btn ghost small" onclick="restartAll()">Start Over</button>
+    </div>
+  </section>
+
+  <!-- SHARE CARD -->
+  <section id="screen-card" class="screen" style="align-items:center; gap:20px; text-align:center;">
+    <h2 style="font-size:1.3rem;">Your shareable card</h2>
+    <canvas id="shareCanvas" width="600" height="840"></canvas>
+    <div class="btn-row">
+      <button class="btn" id="downloadBtn">⬇ Download Image</button>
+      <button class="btn secondary" onclick="goTo('screen-perfectday')">← Back to My Day</button>
+    </div>
+  </section>
+
+  <!-- FRIEND MATCH RESULTS -->
+  <section id="screen-match" class="screen">
+    <div class="brand">Friend Match 🦋</div>
+    <h2 style="text-align:center; font-size:1.4rem;">How you two compare</h2>
+    <div class="section-card">
+      <div class="vs-row"><span class="vs-name" id="matchNameA"></span><span>🤝</span><span class="vs-name" id="matchNameB"></span></div>
+      <div id="matchBars"></div>
+    </div>
+    <div class="section-card">
+      <h3 class="section-title">✨ Shared Strengths</h3>
+      <p class="why-text" id="matchShared"></p>
+    </div>
+    <div class="section-card">
+      <h3 class="section-title">🌈 Where You Differ</h3>
+      <p class="why-text" id="matchDiff"></p>
+    </div>
+    <div class="btn-row"><button class="btn secondary" onclick="goTo('screen-perfectday')">← Back to My Day</button></div>
+  </section>
+
+</div>
+
+<div class="modal-overlay" id="changeModal"><div class="modal-box" id="changeModalBox"></div></div>
+
+<script>
+/* ============ ICONS ============ */
+const ICONS = {
+  sun: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.3"/><path d="M12 2.5v2.6M12 18.9v2.6M4.6 4.6l1.85 1.85M17.55 17.55l1.85 1.85M2.5 12h2.6M18.9 12h2.6M4.6 19.4l1.85-1.85M17.55 6.45l1.85-1.85"/></svg>`,
+  moon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M20 14.2A8.2 8.2 0 019.8 4a8.2 8.2 0 1010.2 10.2z"/></svg>`,
+  butterfly: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 6c-1-2.5-6-3.5-7 0-1 3.5 3 5.5 7 3.5"/><path d="M12 6c1-2.5 6-3.5 7 0 1 3.5-3 5.5-7 3.5"/><path d="M12 4.5v15"/><path d="M12 12c-1 2.7-6 3.7-6.8.6-.8-3 3.3-4.6 6.8-2.6"/><path d="M12 12c1 2.7 6 3.7 6.8.6.8-3-3.3-4.6-6.8-2.6"/></svg>`,
+  heart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 20s-7-4.35-9.5-8.5C.7 8 2.3 4.8 5.6 4.3c2-.3 3.7.7 4.4 2 .7-1.3 2.4-2.3 4.4-2 3.3.5 4.9 3.7 3.1 7.2C19 15.65 12 20 12 20z"/></svg>`,
+  star: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 2.5l2.6 6.3 6.9.5-5.3 4.5 1.7 6.7L12 16.9l-5.9 3.6 1.7-6.7-5.3-4.5 6.9-.5z"/></svg>`,
+  coffee: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a4 4 0 01-4 4H8a4 4 0 01-4-4V9z"/><path d="M17 10.5h1.5a2 2 0 010 4H17"/><path d="M8 4.5c-.5.7-.5 1.3 0 2M11.5 4.5c-.5.7-.5 1.3 0 2"/></svg>`,
+  camera: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="13" rx="2.5"/><path d="M8.5 7L10 4.5h4L15.5 7"/><circle cx="12" cy="13.3" r="3.4"/></svg>`,
+  headphones: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="2.5" y="14" width="4" height="6" rx="1.5"/><rect x="17.5" y="14" width="4" height="6" rx="1.5"/></svg>`,
+  palette: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3a9 8 0 000 16c1.2 0 1.6-1 1-1.8-.6-.8-.2-1.8 1-1.8h2a4.2 4.2 0 004-4.4C20 6.5 16.4 3 12 3z"/><circle cx="8" cy="10" r="1"/><circle cx="8.5" cy="14" r="1"/><circle cx="12.5" cy="7.3" r="1"/><circle cx="16" cy="9.5" r="1"/></svg>`,
+  rocket: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 2c3 2 4.5 5.5 4.5 9.5 0 2-1 3.7-2 5l-2.5 2.5-2.5-2.5c-1-1.3-2-3-2-5C7.5 7.5 9 4 12 2z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 17l-2 3M15 17l2 3"/></svg>`,
+  target: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg>`,
+  handshake: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M2 12l4-3 4 2 3-2 3 2 4-2 2 3-4 5-2-1-3 3-4-2-3 1-4-5z"/></svg>`,
+  speak: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5h16v10H8l-4 4V5z"/></svg>`,
+};
+
+/* ============ DIMENSIONS (13) ============ */
+const DIMENSIONS = [
+  { key:'socialEnergy', label:'Social Energy', icon:'sun' }, { key:'creativity', label:'Creativity', icon:'palette' },
+  { key:'curiosity', label:'Curiosity', icon:'camera' }, { key:'empathy', label:'Empathy', icon:'heart' },
+  { key:'adaptability', label:'Adaptability', icon:'butterfly' }, { key:'analytical', label:'Analytical Thinking', icon:'headphones' },
+  { key:'independence', label:'Independence', icon:'moon' }, { key:'structure', label:'Structure', icon:'coffee' },
+  { key:'communication', label:'Communication', icon:'speak' }, { key:'imagination', label:'Imagination', icon:'star' },
+  { key:'goalOrientation', label:'Goal Orientation', icon:'target' }, { key:'collaboration', label:'Collaboration', icon:'handshake' },
+  { key:'riskComfort', label:'Risk Comfort', icon:'rocket' },
+];
+const DIM_LABEL = {}; DIMENSIONS.forEach(d=> DIM_LABEL[d.key]=d.label);
+
+const SECTION_COLORS = { '🌅 Morning':'#F8D2B4', '👥 People':'#F6C9D6', '🧠 Mind':'#C7E2F2', '🎨 Interests':'#CBB8E8', '💼 Future':'#FBEAAE' };
+const JOURNEY_STAGES = ['🌅 Morning','👥 People','🧠 Mind','🎨 Interests','💼 Future'];
+const FULL_JOURNEY = ['🌅 Morning','👥 People','🧠 Mind','🎨 Interests','💼 Future','🌱 Growth','🌈 Your Day'];
+
+function renderTopJourney(elId, currentLabel){
+  const el = document.getElementById(elId);
+  if(!el) return;
+  const idx = FULL_JOURNEY.indexOf(currentLabel);
+  el.innerHTML = FULL_JOURNEY.map((s,i)=> `<span class="${i===idx?'on':(i<idx?'done':'')}">${s}</span>`).join(' → ');
+}
+
+/* ============ QUESTIONS (15) ============ */
+const QUESTIONS = [
+  { section:'🌅 Morning', prompt:'Your ideal morning starts with...', options:[
+    { text:'A slow, quiet moment alone before the day gets loud', points:{independence:2, creativity:1} },
+    { text:'Jumping straight into a workout or the first task on your list', points:{structure:2, goalOrientation:1} },
+    { text:'Checking in with friends or family before anything else', points:{socialEnergy:2, communication:1} },
+    { text:'No real plan &mdash; you just see how you feel', points:{adaptability:3, riskComfort:1} },
+  ]},
+  { section:'👥 People', prompt:'At an unfamiliar gathering, you tend to...', options:[
+    { text:'Talk to pretty much everyone in the room', points:{socialEnergy:3, communication:1} },
+    { text:'Stick close to a couple of people you already trust', points:{empathy:2, independence:1} },
+    { text:'Quietly observe and people-watch for a while first', points:{analytical:2, curiosity:1} },
+    { text:'Find a calm corner to recharge before rejoining', points:{independence:3} },
+  ]},
+  { section:'🧠 Mind', prompt:'When making an important decision, you usually rely more on...', options:[
+    { text:'Logic &mdash; weighing evidence and likely outcomes', points:{analytical:3} },
+    { text:'Feelings &mdash; what feels right for you and others', points:{empathy:2, imagination:1} },
+    { text:'Other people &mdash; you talk it over before deciding', points:{communication:2, collaboration:1} },
+    { text:'Instinct &mdash; you reflect alone until it feels clear', points:{independence:2, analytical:1} },
+  ]},
+  { section:'🎨 Interests', prompt:'Given a free choice, you would rather...', options:[
+    { text:'Create something new from scratch', points:{creativity:3, imagination:1} },
+    { text:'Analyze how something already works', points:{analytical:2, curiosity:1} },
+    { text:'Imagine a bold, big-picture possibility', points:{imagination:3} },
+    { text:'Organize and refine something that already exists', points:{structure:2, analytical:1} },
+  ]},
+  { section:'🎨 Interests', prompt:'You are offered a trip somewhere totally unfamiliar. You...', options:[
+    { text:'Say yes immediately &mdash; new places energize you', points:{curiosity:3, riskComfort:1} },
+    { text:'Say yes, but plan the details carefully first', points:{curiosity:1, structure:2} },
+    { text:'Feel excited but a little nervous about the unknown', points:{riskComfort:1, adaptability:1} },
+    { text:'Prefer somewhere familiar and comfortable instead', points:{structure:2, independence:1} },
+  ]},
+  { section:'💼 Future', prompt:'You do your best work when you...', options:[
+    { text:'Work independently, at your own pace', points:{independence:3} },
+    { text:'Work closely with a team toward a shared goal', points:{collaboration:3} },
+    { text:'Have a clear leader and a defined role', points:{structure:2, collaboration:1} },
+    { text:'Bounce ideas around freely with a couple of people', points:{collaboration:2, creativity:1} },
+  ]},
+  { section:'🎨 Interests', prompt:'Which sounds more like you: predictable routines or constant variety?', options:[
+    { text:'Predictable routines &mdash; they help you feel steady', points:{structure:3} },
+    { text:'A mix, but you lean toward routine', points:{structure:2, adaptability:1} },
+    { text:'A mix, but you lean toward variety', points:{adaptability:2, curiosity:1} },
+    { text:'Constant variety &mdash; routine makes you restless', points:{adaptability:3, riskComfort:1} },
+  ]},
+  { section:'💼 Future', prompt:'What motivates you most, day-to-day?', options:[
+    { text:'Hitting goals and seeing clear progress', points:{goalOrientation:3} },
+    { text:'The people you get to work or spend time with', points:{empathy:2, socialEnergy:1} },
+    { text:'The chance to imagine or build something new', points:{imagination:2, creativity:1} },
+    { text:'The thrill of trying something you have not done before', points:{riskComfort:3} },
+  ]},
+  { section:'🎨 Interests', prompt:'What kind of environment makes you most comfortable?', options:[
+    { text:'Organized, calm, and predictable', points:{structure:3} },
+    { text:'Busy and full of people', points:{socialEnergy:2, communication:1} },
+    { text:'Quiet enough to hear your own thoughts', points:{independence:3} },
+    { text:'Ever-changing, with something new happening often', points:{adaptability:2, curiosity:1} },
+  ]},
+  { section:'🎨 Interests', prompt:'You get an entire day completely free. You spend it...', options:[
+    { text:'Making something purely for the joy of it', points:{creativity:3} },
+    { text:'Exploring somewhere new on a whim', points:{curiosity:3, riskComfort:1} },
+    { text:'Surrounded by the people you love most', points:{socialEnergy:3, empathy:1} },
+    { text:'Doing absolutely nothing, guilt-free', points:{independence:2, adaptability:1} },
+  ]},
+  { section:'🧠 Mind', prompt:'Plans change on you at the last minute. Your first reaction is to...', options:[
+    { text:'Roll with it &mdash; the new plan sounds fun', points:{adaptability:3} },
+    { text:'Try to salvage the original plan if you can', points:{structure:3} },
+    { text:'Turn it into a chance to try something unplanned', points:{riskComfort:2, creativity:1} },
+    { text:'Take a moment to reset before deciding what is next', points:{analytical:1, adaptability:1} },
+  ]},
+  { section:'💼 Future', prompt:'How do you tend to communicate with others?', options:[
+    { text:'Directly and clearly &mdash; you say what you mean', points:{communication:3} },
+    { text:'Warmly &mdash; you focus on how the other person feels', points:{empathy:2, communication:1} },
+    { text:'Thoughtfully &mdash; you like to think before you speak', points:{independence:1, analytical:2} },
+    { text:'Playfully &mdash; you keep conversations light and fun', points:{socialEnergy:2, creativity:1} },
+  ]},
+  { section:'🧠 Mind', prompt:'In a group project, you naturally become the one who...', options:[
+    { text:'Organizes the timeline and keeps everyone on track', points:{structure:2, goalOrientation:1} },
+    { text:'Comes up with the big, unexpected creative idea', points:{creativity:2, imagination:1} },
+    { text:'Keeps morale up and smooths over any tension', points:{empathy:2, collaboration:1} },
+    { text:'Explains the plan clearly so everyone is on the same page', points:{communication:3} },
+  ]},
+  { section:'🧠 Mind', prompt:'When a real challenge or setback shows up, you...', options:[
+    { text:'Analyze exactly what went wrong before moving forward', points:{analytical:2, structure:1} },
+    { text:'Take it as a sign to try a completely different approach', points:{riskComfort:2, adaptability:1} },
+    { text:'Lean on people around you to work through it together', points:{empathy:2, collaboration:1} },
+    { text:'Push through on your own until it is resolved', points:{independence:2, goalOrientation:1} },
+  ]},
+  { section:'💼 Future', prompt:'What do you value most in your relationships?', options:[
+    { text:'Honesty and clear, direct communication', points:{communication:2, analytical:1} },
+    { text:'Deep emotional understanding', points:{empathy:3} },
+    { text:'Shared adventures and new experiences', points:{curiosity:2, riskComfort:1} },
+    { text:'Reliability and consistency', points:{structure:2, goalOrientation:1} },
+  ]},
+];
+
+/* ============ MBTI ============ */
+const MBTI_NAMES = { INTJ:'Architect', INTP:'Logician', ENTJ:'Commander', ENTP:'Debater', INFJ:'Advocate', INFP:'Mediator', ENFJ:'Protagonist', ENFP:'Campaigner',
+  ISTJ:'Logistician', ISFJ:'Defender', ESTJ:'Executive', ESFJ:'Consul', ISTP:'Virtuoso', ISFP:'Adventurer', ESTP:'Entrepreneur', ESFP:'Entertainer' };
+const AXIS_WORDS = { E:'Extraverted', I:'Introverted', S:'Sensing', N:'Intuitive', T:'Thinking', F:'Feeling', J:'Judging', P:'Perceiving' };
+function computeMBTI(pct){
+  const EI = ((pct.socialEnergy + pct.communication)/2) >= 50 ? 'E' : 'I';
+  const SN = ((pct.curiosity + pct.imagination)/2) >= 50 ? 'N' : 'S';
+  const TF = pct.analytical >= pct.empathy ? 'T' : 'F';
+  const JP = pct.structure >= ((pct.adaptability + pct.riskComfort)/2) ? 'J' : 'P';
+  return EI+SN+TF+JP;
+}
+function mbtiFullLabel(mbti){ return mbti.split('').map(l=>AXIS_WORDS[l]).join(', ') + ' — ' + MBTI_NAMES[mbti]; }
+
+/* ============ ARCHETYPES ============ */
+const PAIR_ARCHETYPES = {
+  'creativity|curiosity': { name:'The Creative Explorer', desc:'You are pulled equally toward making things and discovering things. New ideas and new places both light you up.' },
+  'adaptability|socialEnergy': { name:'The Social Adventurer', desc:'You move through the world with energy and openness, happiest when people and plans are both a little unpredictable.' },
+  'creativity|independence': { name:'The Quiet Dreamer', desc:'Your best ideas come in solitude &mdash; just space, time, and your own imagination.' },
+  'goalOrientation|structure': { name:'The Organized Achiever', desc:'You like a clear plan and a logical path to get there. Progress comes from steady, well-tracked steps.' },
+  'analytical|independence': { name:'The Quiet Strategist', desc:'You think best alone, working through problems methodically until the picture becomes clear.' },
+  'adaptability|curiosity': { name:'The Free Spirit', desc:'Routine bores you. You are drawn to the new, the unplanned, and whatever has not been explored yet.' },
+  'empathy|structure': { name:'The Steady Supporter', desc:'People can count on you &mdash; you bring both consistency and genuine care to everything you commit to.' },
+  'creativity|socialEnergy': { name:'The Vibrant Creator', desc:'You create best around other people, feeding off shared energy to bring ideas to life.' },
+  'analytical|curiosity': { name:'The Curious Thinker', desc:'You want to understand how things actually work, and will happily go down a rabbit hole to find out.' },
+  'adaptability|empathy': { name:'The Gentle Wanderer', desc:'You flow easily between people and plans, staying open-hearted no matter where the day takes you.' },
+  'curiosity|structure': { name:'The Thoughtful Planner', desc:'You like exploring new ideas, but want a plan underneath &mdash; structure that still leaves room to wonder.' },
+  'empathy|independence': { name:'The Quiet Listener', desc:'You care deeply about people, but recharge and process best on your own.' },
+  'empathy|socialEnergy': { name:'The Warm Connector', desc:'You light up around people and genuinely care how they are doing &mdash; connection is where you thrive.' },
+  'creativity|riskComfort': { name:'The Bold Builder', desc:'You are willing to try the unproven idea, especially when it lets you build something original.' },
+  'goalOrientation|riskComfort': { name:'The Bold Builder', desc:'You chase ambitious goals and are not afraid to take a real risk to get there.' },
+  'empathy|imagination': { name:'The Gentle Creator', desc:'You imagine tender, thoughtful possibilities, often with other people in mind.' },
+  'collaboration|communication': { name:'The Warm Connector', desc:'You make groups work better just by being in them &mdash; clear, connective, and easy to build with.' },
+};
+const SINGLE_ARCHETYPES = {
+  creativity:{ name:'The Creative Soul', desc:'Making things is how you understand the world.' },
+  curiosity:{ name:'The Curious Wanderer', desc:'You are endlessly interested in what you have not seen yet.' },
+  socialEnergy:{ name:'The Social Spark', desc:'You come alive around people, and your energy tends to be contagious.' },
+  empathy:{ name:'The Caring Heart', desc:'Understanding people is second nature to you.' },
+  analytical:{ name:'The Curious Thinker', desc:'You default to logic and evidence, and feel most confident once you have worked something out.' },
+  independence:{ name:'The Quiet Dreamer', desc:'You are most yourself on your own terms, thinking and moving at your own pace.' },
+  structure:{ name:'The Organized Achiever', desc:'Clarity and order are what make everything else possible for you.' },
+  adaptability:{ name:'The Free Spirit', desc:'Change does not rattle you &mdash; you do your best work when a day refuses to go as planned.' },
+  communication:{ name:'The Warm Connector', desc:'You express ideas clearly and easily, and people naturally listen when you speak.' },
+  imagination:{ name:'The Gentle Creator', desc:'You are always picturing what could be, not just what already is.' },
+  goalOrientation:{ name:'The Bold Builder', desc:'You set your sights on something and follow through until it is done.' },
+  riskComfort:{ name:'The Bold Builder', desc:'Uncertainty does not scare you off &mdash; if anything, it pulls you in.' },
+  collaboration:{ name:'The Warm Connector', desc:'You do your best work alongside others, building something bigger than one person could alone.' },
+};
+function getArchetype(top2){ const key = [top2[0], top2[1]].sort().join('|'); return PAIR_ARCHETYPES[key] || SINGLE_ARCHETYPES[top2[0]]; }
+
+/* ============ WHY / EXTRAS TEMPLATES ============ */
+const WHY_FRAGMENT = {
+  creativity:'your instinct to create and imagine new things', curiosity:'how much you enjoy discovering and learning new things',
+  socialEnergy:'the energy you bring to being around people', empathy:'how naturally you understand and care about others',
+  analytical:'your comfort working through logic and detail', independence:'how well you work and think on your own',
+  structure:'your preference for clear plans and organization', adaptability:'how easily you adjust when things change',
+  communication:'how naturally you express and share ideas', imagination:'how much you enjoy dreaming up new possibilities',
+  goalOrientation:'your drive to set and chase clear goals', riskComfort:'your comfort taking risks and trying the unproven',
+  collaboration:'how well you work as part of a team',
+};
+const WORK_ENV = {
+  creativity:'creative freedom, with room to make things your own way', curiosity:'research-focused work where you keep learning something new',
+  socialEnergy:'people-focused environments full of interaction', empathy:'people-focused, supportive environments',
+  analytical:'independent, detail-oriented work you can dig deep into', independence:'independent work with real ownership over your time',
+  structure:'structured environments with clear expectations', adaptability:'flexible schedules where every day looks a little different',
+  communication:'roles where explaining, presenting, or writing is central', imagination:'big-picture, idea-driven work',
+  goalOrientation:'goal-driven roles with visible milestones and progress', riskComfort:'fast-moving, high-stakes environments',
+  collaboration:'team-based environments built around shared goals',
+};
+const SKILL_WORDS = {
+  creativity:['creative thinking','visual sense'], curiosity:['research','fast learning'], socialEnergy:['people skills','energy'],
+  empathy:['listening','emotional intelligence'], analytical:['problem-solving','logic'], independence:['self-direction','focus'],
+  structure:['organization','planning'], adaptability:['flexibility','resilience'], communication:['clear communication','storytelling'],
+  imagination:['big-picture thinking','originality'], goalOrientation:['drive','follow-through'], riskComfort:['confidence under uncertainty','initiative'],
+  collaboration:['teamwork','coordination'],
+};
+
+/* ============ GROWTH MAP ============ */
+const GROWTH_MAP = {
+  communication:{ title:'Speaking Up More', body:'You have plenty to say, you just do not always say it first. Building comfort with speaking up could open new doors.', challenge:'Try starting one new conversation today.' },
+  adaptability:{ title:'Embracing the Unexpected', body:'You like things to go as planned, and that is a real strength &mdash; a little extra flexibility could ease the moments life does not cooperate.', challenge:'Leave some space today for an unexpected plan.' },
+  structure:{ title:'Building More Structure', body:'You move fluidly through your days, great for spontaneity &mdash; a little more structure could help bigger goals actually land.', challenge:'Break one large goal into three smaller steps.' },
+  socialEnergy:{ title:'Growing Social Confidence', body:'You are comfortable in your own company, and there is real value there &mdash; opening up socially a bit more could add new connections.', challenge:'Say yes to one social plan you would normally skip.' },
+  empathy:{ title:'Deepening Emotional Awareness', body:'You lead with logic, which serves you well &mdash; tuning into feelings a little more could add richness to your relationships.', challenge:'Ask someone how they are really doing, and really listen.' },
+  analytical:{ title:'Sharpening Focus', body:'You move quickly and intuitively &mdash; slowing down to weigh the details a bit more could strengthen your decisions.', challenge:'Before your next big decision, list three pros and three cons.' },
+  independence:{ title:'Trusting Your Own Voice', body:'You value other people\'s input, which is a strength &mdash; trusting your own judgment a little more could build confidence.', challenge:'Make one small decision today without asking anyone else.' },
+  creativity:{ title:'Making Space to Create', body:'You are practical and grounded &mdash; giving yourself permission to create without worrying about the outcome could unlock something new.', challenge:'Give yourself time to create without worrying about perfection.' },
+  curiosity:{ title:'Chasing More Curiosity', body:'You are comfortable with the familiar &mdash; a little more curiosity could open unexpected doors.', challenge:'Learn one small new thing today, just for fun.' },
+  imagination:{ title:'Dreaming a Little Bigger', body:'You stay grounded in what is real and practical &mdash; leaving more room to imagine bigger possibilities could spark new ideas.', challenge:'Spend five minutes imagining your ideal future, no limits.' },
+  goalOrientation:{ title:'Sharpening Your Goals', body:'You go with the flow more than you chase targets &mdash; setting one clear goal could give your energy more direction.', challenge:'Write down one goal and one small step toward it.' },
+  riskComfort:{ title:'Taking a Small Leap', body:'You value stability, which keeps you grounded &mdash; taking a small, safe risk now and then could open new opportunities.', challenge:'Try one small thing today that is slightly outside your comfort zone.' },
+  collaboration:{ title:'Building Team Muscles', body:'You thrive independently &mdash; leaning on others a bit more could lighten your load and build connection.', challenge:'Ask for help with one task this week.' },
+};
+const GROWTH_THEMES = ['linear-gradient(135deg, var(--pink), var(--peach))','linear-gradient(135deg, var(--lavender), var(--purple))','linear-gradient(135deg, var(--aqua), var(--blue))'];
+
+/* ============ CAREER DATABASE ============ */
+const CATEGORIES = ['Creative','Media & Communication','Business & Management','Technology','Engineering','Science & Research',
+  'Health & Medical','Education','Law & Government','Finance','Environment & Sustainability','Hospitality & Travel','Sports',
+  'Social Impact','Skilled Trades','Emerging Fields'];
+const CAREER_RAW = [
+  ['Graphic Designer','Creative',['creativity','imagination']], ['Illustrator','Creative',['creativity','imagination']],
+  ['Photographer','Creative',['creativity','curiosity']], ['UX/UI Designer','Creative',['creativity','analytical']],
+  ['Architect','Creative',['creativity','structure']], ['Fashion Designer','Creative',['creativity','imagination']],
+  ['Animator','Creative',['creativity','imagination']], ['Interior Designer','Creative',['creativity','structure']],
+  ['Product Designer','Creative',['creativity','analytical']], ['Art Director','Creative',['creativity','communication']],
+  ['Journalist','Media & Communication',['communication','curiosity']], ['Writer / Author','Media & Communication',['creativity','independence']],
+  ['Copywriter','Media & Communication',['creativity','communication']], ['Social Media Manager','Media & Communication',['communication','socialEnergy']],
+  ['Filmmaker','Media & Communication',['creativity','imagination']], ['Public Relations Specialist','Media & Communication',['communication','socialEnergy']],
+  ['Translator / Interpreter','Media & Communication',['communication','analytical']], ['Broadcaster / Presenter','Media & Communication',['communication','socialEnergy']],
+  ['Brand Strategist','Media & Communication',['creativity','analytical']],
+  ['Entrepreneur','Business & Management',['riskComfort','goalOrientation']], ['Project Manager','Business & Management',['structure','goalOrientation']],
+  ['Human Resources Specialist','Business & Management',['empathy','communication']], ['Sales Manager','Business & Management',['communication','socialEnergy']],
+  ['Business Analyst','Business & Management',['analytical','structure']], ['Consultant','Business & Management',['analytical','communication']],
+  ['Event Manager','Business & Management',['structure','socialEnergy']], ['Product Manager','Business & Management',['goalOrientation','collaboration']],
+  ['Operations Manager','Business & Management',['structure','goalOrientation']],
+  ['Software Developer','Technology',['analytical','independence']], ['Data Scientist','Technology',['analytical','curiosity']],
+  ['Cybersecurity Specialist','Technology',['analytical','structure']], ['Game Developer','Technology',['creativity','analytical']],
+  ['AI Specialist','Technology',['analytical','curiosity']], ['Cloud Engineer','Technology',['analytical','structure']],
+  ['Mobile App Developer','Technology',['analytical','creativity']], ['Robotics Engineer','Technology',['analytical','creativity']],
+  ['Civil Engineer','Engineering',['analytical','structure']], ['Mechanical Engineer','Engineering',['analytical','structure']],
+  ['Electrical Engineer','Engineering',['analytical','structure']], ['Aerospace Engineer','Engineering',['analytical','curiosity']],
+  ['Biomedical Engineer','Engineering',['analytical','empathy']], ['Environmental Engineer','Engineering',['analytical','structure']],
+  ['Industrial Engineer','Engineering',['structure','goalOrientation']],
+  ['Biologist','Science & Research',['curiosity','analytical']], ['Chemist','Science & Research',['analytical','curiosity']],
+  ['Astronomer','Science & Research',['curiosity','imagination']], ['Neuroscientist','Science & Research',['analytical','curiosity']],
+  ['Geneticist','Science & Research',['analytical','curiosity']], ['Environmental Scientist','Science & Research',['curiosity','structure']],
+  ['Forensic Scientist','Science & Research',['analytical','structure']], ['Meteorologist','Science & Research',['analytical','curiosity']],
+  ['Doctor','Health & Medical',['empathy','goalOrientation']], ['Veterinarian','Health & Medical',['empathy','curiosity']],
+  ['Physiotherapist','Health & Medical',['empathy','collaboration']], ['Nutrition Professional','Health & Medical',['empathy','structure']],
+  ['Occupational Therapist','Health & Medical',['empathy','collaboration']], ['Speech & Language Therapist','Health & Medical',['empathy','communication']],
+  ['Public-Health Professional','Health & Medical',['empathy','structure']], ['Pharmacist','Health & Medical',['analytical','structure']],
+  ['Teacher','Education',['communication','empathy']], ['Professor / Lecturer','Education',['analytical','communication']],
+  ['School Counselor','Education',['empathy','communication']], ['Curriculum Designer','Education',['creativity','structure']],
+  ['Tutor','Education',['communication','empathy']], ['Educational-Content Creator','Education',['creativity','communication']],
+  ['Lawyer','Law & Government',['analytical','communication']], ['Policy Analyst','Law & Government',['analytical','structure']],
+  ['Diplomat','Law & Government',['communication','collaboration']], ['Urban Planner','Law & Government',['structure','imagination']],
+  ['Civil Servant','Law & Government',['structure','collaboration']], ['Human-Rights Professional','Law & Government',['empathy','communication']],
+  ['Accountant','Finance',['structure','analytical']], ['Investment Analyst','Finance',['analytical','riskComfort']],
+  ['Financial Planner','Finance',['structure','communication']], ['Economist','Finance',['analytical','curiosity']],
+  ['Actuary','Finance',['analytical','structure']], ['Banker','Finance',['structure','communication']],
+  ['Environmental Consultant','Environment & Sustainability',['curiosity','structure']], ['Conservationist','Environment & Sustainability',['empathy','curiosity']],
+  ['Sustainability Specialist','Environment & Sustainability',['goalOrientation','structure']], ['Renewable-Energy Specialist','Environment & Sustainability',['analytical','goalOrientation']],
+  ['Climate Researcher','Environment & Sustainability',['analytical','curiosity']], ['Wildlife Researcher','Environment & Sustainability',['curiosity','independence']],
+  ['Marine Conservation Professional','Environment & Sustainability',['empathy','curiosity']],
+  ['Hotel Manager','Hospitality & Travel',['socialEnergy','structure']], ['Chef / Baker','Hospitality & Travel',['creativity','structure']],
+  ['Travel Consultant','Hospitality & Travel',['curiosity','communication']], ['Event Planner','Hospitality & Travel',['structure','socialEnergy']],
+  ['Tour Manager','Hospitality & Travel',['socialEnergy','adaptability']], ['Food Stylist','Hospitality & Travel',['creativity','structure']],
+  ['Professional Athlete','Sports',['goalOrientation','riskComfort']], ['Sports Coach','Sports',['collaboration','communication']],
+  ['Sports Analyst','Sports',['analytical','curiosity']], ['Sports Journalist','Sports',['communication','curiosity']],
+  ['Sports-Event Coordinator','Sports',['structure','socialEnergy']], ['Sports Photographer','Sports',['creativity','curiosity']],
+  ['Counselor','Social Impact',['empathy','communication']], ['Social Worker','Social Impact',['empathy','collaboration']],
+  ['Community Worker','Social Impact',['empathy','socialEnergy']], ['Career Advisor','Social Impact',['communication','empathy']],
+  ['Nonprofit Professional','Social Impact',['empathy','goalOrientation']], ['Youth Worker','Social Impact',['empathy','socialEnergy']],
+  ['Electrician','Skilled Trades',['structure','analytical']], ['Plumber','Skilled Trades',['structure','independence']],
+  ['Carpenter','Skilled Trades',['creativity','independence']], ['Automotive Technician','Skilled Trades',['analytical','independence']],
+  ['Welder','Skilled Trades',['structure','independence']], ['Construction Specialist','Skilled Trades',['structure','collaboration']],
+  ['Aircraft Maintenance Technician','Skilled Trades',['analytical','structure']],
+  ['Esports Professional','Emerging Fields',['riskComfort','goalOrientation']], ['Drone Specialist','Emerging Fields',['analytical','curiosity']],
+  ['Ethical Technology Specialist','Emerging Fields',['analytical','empathy']], ['Digital-Product Specialist','Emerging Fields',['creativity','analytical']],
+  ['Accessibility Specialist','Emerging Fields',['empathy','analytical']], ['Virtual-Production Artist','Emerging Fields',['creativity','imagination']],
+  ['Sustainability Technologist','Emerging Fields',['analytical','goalOrientation']],
+];
+const CAREERS = CAREER_RAW.map(([name,category,tags])=>({name,category,tags}));
+function careerWhy(career){ return `This may fit you because of ${WHY_FRAGMENT[career.tags[0]]} and ${WHY_FRAGMENT[career.tags[1]]}.`; }
+function careerSkills(career){ return [...new Set([...SKILL_WORDS[career.tags[0]], ...SKILL_WORDS[career.tags[1]]])].slice(0,3).join(', '); }
+function careerWorkStyle(career){
+  const labels = [];
+  career.tags.forEach(t=>{
+    if(t==='independence') labels.push('independent');
+    if(t==='collaboration'||t==='socialEnergy') labels.push('team-oriented');
+    if(t==='structure') labels.push('structured');
+    if(t==='adaptability'||t==='riskComfort') labels.push('flexible');
+    if(t==='creativity'||t==='imagination') labels.push('idea-driven');
+    if(t==='analytical') labels.push('detail-focused');
+    if(t==='empathy'||t==='communication') labels.push('people-facing');
+    if(t==='goalOrientation') labels.push('outcome-driven');
+    if(t==='curiosity') labels.push('exploratory');
+  });
+  return [...new Set(labels)].slice(0,2).join(', ') || 'balanced';
+}
+
+/* ============ DAY FLOWCHART TEMPLATES (9 stages) ============ */
+const FLOW_STAGES = [
+  { key:'wakeUp', emoji:'🌅', label:'Wake Up', dims:{
+    independence:'You wake up on your own time, easing in without anyone else\'s agenda.',
+    structure:'You wake up and move straight into your routine, no wasted motion.',
+    socialEnergy:'You wake up already thinking about who you will talk to today.',
+    adaptability:'You wake up and let the day decide itself from there.' } },
+  { key:'morningRecharge', emoji:'☕', label:'Morning Recharge', dims:{
+    independence:'A few quiet minutes alone set the tone before anything else.',
+    empathy:'Checking in with someone you care about recharges you fastest.',
+    structure:'A short, familiar routine gets you steady before the day picks up.',
+    socialEnergy:'A quick chat or message with someone gives you an early boost.' } },
+  { key:'bestFocusTime', emoji:'🧠', label:'Best Focus Time', dims:{
+    analytical:'Your sharpest hours go to the problem that finally needs real thinking.',
+    creativity:'Your sharpest hours go to making something, not just managing it.',
+    goalOrientation:'Your sharpest hours go toward the goal that matters most right now.',
+    curiosity:'Your sharpest hours go to learning or researching something new.' } },
+  { key:'lunchConnection', emoji:'🍜', label:'Lunch & Connection', dims:{
+    socialEnergy:'Lunch means people &mdash; the more the better.',
+    empathy:'Lunch means one real conversation with someone who matters.',
+    independence:'Lunch is a quiet reset, just for you.',
+    communication:'Lunch turns into a genuinely good conversation, wherever you end up.' } },
+  { key:'createExplore', emoji:'🎨', label:'Create / Explore', dims:{
+    creativity:'This block is for making something, just because.',
+    curiosity:'This block is for exploring somewhere or something new.',
+    imagination:'This block is for dreaming up bigger possibilities.',
+    riskComfort:'This block is for trying the thing you have not tried yet.' } },
+  { key:'goldenHour', emoji:'🌇', label:'Golden Hour', dims:{
+    adaptability:'Golden hour finds you wherever the day happens to take you.',
+    empathy:'Golden hour is spent with someone who understands you.',
+    independence:'Golden hour is quiet, unhurried, and entirely your own.',
+    socialEnergy:'Golden hour is spent outside with people, soaking it up.' } },
+  { key:'socialPersonal', emoji:'💗', label:'Social or Personal Time', dims:{
+    socialEnergy:'This time goes to people &mdash; it is when you feel most alive.',
+    independence:'This time goes to yourself, no explanation needed.',
+    collaboration:'This time goes to a shared project or plan with others.',
+    empathy:'This time goes to someone who needed you today.' } },
+  { key:'windDown', emoji:'🌙', label:'Wind Down', dims:{
+    structure:'You wind down by tying up loose ends, so tomorrow starts smoothly.',
+    creativity:'You wind down still turning an idea over in your mind.',
+    empathy:'You wind down thinking about the people you connected with.',
+    independence:'You wind down completely on your own terms.' } },
+  { key:'endDay', emoji:'✨', label:'End Your Day', dims:{
+    goalOrientation:'You end the day noting the real progress you made.',
+    imagination:'You end the day imagining what tomorrow could hold.',
+    empathy:'You end the day grateful for the people in it.',
+    adaptability:'You end the day glad it did not go exactly as planned.' } },
+];
+const QUOTES = {
+  creativity:'A day is only perfect once something new has been made in it.', curiosity:'The best days are the ones that surprise you a little.',
+  socialEnergy:'A perfect day is measured by the people in it.', empathy:'The best part of any day is being truly understood by someone.',
+  analytical:'A good day is one where something finally makes sense.', independence:'Freedom to move at your own pace is the real luxury.',
+  structure:'There is real peace in a day that goes exactly to plan.', adaptability:'The best days are the ones you did not see coming.',
+  communication:'A perfect day always includes being truly heard.', imagination:'The best days leave room to imagine something bigger.',
+  goalOrientation:'Nothing feels better than a day spent moving toward something real.', riskComfort:'A perfect day always has one small leap of faith in it.',
+  collaboration:'The best days are built with other people, not alone.',
+};
+const FLOW_THEMES = ['#F6C9D6|#F8D2B4','#CBB8E8|#DCD2F2','#BEE3EE|#C7E2F2','#BFEBDD|#FBEAAE','#F6B8A2|#FBF6EC'];
+
+/* ============ STATE ============ */
+function newPerson(){ return { name:'', answers:new Array(QUESTIONS.length).fill(null), scores:{}, pct:{}, contributions:{}, resultData:{} }; }
+const state = { active:'self', people:{ self:newPerson(), friend:newPerson() } };
+let currentQ = 0;
+function P(){ return state.people[state.active]; }
+
+/* ============ NAV ============ */
+function goTo(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active')); document.getElementById(id).classList.add('active'); window.scrollTo({top:0, behavior:'smooth'}); }
+
+function submitName(){
+  const val = document.getElementById('nameInput').value.trim();
+  const name = val || 'Friend';
+  state.people.self.name = name;
+  document.getElementById('greetTitle').textContent = `Hey, ${name}! Let's find your kind of day. 🦋`;
+  goTo('screen-greeting');
+}
+function startQuiz(){ state.active='self'; currentQ=0; goTo('screen-quiz'); renderQuestion(); }
+
+function renderQuestion(){
+  const q = QUESTIONS[currentQ];
+  const accent = SECTION_COLORS[q.section] || '#EFA9BE';
+  document.documentElement.style.setProperty('--accent', accent);
+  document.getElementById('sectionLabel').textContent = q.section;
+  document.getElementById('questionPrompt').innerHTML = q.prompt;
+  document.getElementById('progressFill').style.width = ((currentQ)/QUESTIONS.length*100)+'%';
+  document.getElementById('progressCount').textContent = `Question ${currentQ+1} of ${QUESTIONS.length}`;
+  document.getElementById('backBtn').style.visibility = currentQ===0 ? 'hidden' : 'visible';
+  document.getElementById('journeyTrack').innerHTML = JOURNEY_STAGES.map(s=> `<span class="${s===q.section?'on':''}">${s}</span>`).join('');
+  const wrap = document.getElementById('optionsWrap'); wrap.innerHTML = '';
+  const person = P();
+  q.options.forEach((opt,i)=>{
+    const btn = document.createElement('button');
+    btn.className = 'option-btn'; btn.innerHTML = opt.text;
+    if(person.answers[currentQ]===i) btn.classList.add('chosen');
+    btn.onclick = ()=> selectOption(i);
+    wrap.appendChild(btn);
+  });
+}
+function selectOption(i){
+  P().answers[currentQ] = i;
+  document.querySelectorAll('#optionsWrap .option-btn').forEach((b,idx)=> b.classList.toggle('chosen', idx===i));
+  setTimeout(()=>{ if(currentQ < QUESTIONS.length-1){ currentQ++; renderQuestion(); } else { finishQuiz(); } }, 300);
+}
+function prevQuestion(){ if(currentQ>0){ currentQ--; renderQuestion(); } }
+function restartAll(){
+  state.people.self = newPerson(); state.people.friend = newPerson(); state.active='self'; currentQ=0;
+  document.getElementById('nameInput').value = '';
+  goTo('screen-name');
+}
+
+/* ============ SCORING ============ */
+function computeScores(person){
+  DIMENSIONS.forEach(d=>{ person.scores[d.key]=0; person.contributions[d.key]=[]; });
+  QUESTIONS.forEach((q,qi)=>{
+    const idx = person.answers[qi]; if(idx===null) return;
+    const opt = q.options[idx];
+    Object.entries(opt.points).forEach(([dim,val])=>{ person.scores[dim]+=val; person.contributions[dim].push({ q:q.prompt, text:opt.text, val }); });
+  });
+  const maxPossible = {}; DIMENSIONS.forEach(d=> maxPossible[d.key]=0);
+  QUESTIONS.forEach(q=>{
+    const perDimMax = {};
+    q.options.forEach(opt=> Object.entries(opt.points).forEach(([dim,val])=> perDimMax[dim]=Math.max(perDimMax[dim]||0,val)));
+    Object.entries(perDimMax).forEach(([dim,val])=> maxPossible[dim]+=val);
+  });
+  person.pct = {};
+  DIMENSIONS.forEach(d=>{ const mp = maxPossible[d.key]||1; person.pct[d.key] = Math.min(100, Math.max(6, Math.round((person.scores[d.key]/mp)*100))); });
+}
+function finishQuiz(){
+  computeScores(P());
+  goTo('screen-loading');
+  document.getElementById('loadingText').textContent = state.active==='friend' ? `Reading ${P().name || 'their'} day back...` : 'Reading your day back to you...';
+  setTimeout(()=>{ if(state.active==='friend'){ buildMatchResults(); goTo('screen-match'); } else { buildResults(); goTo('screen-results'); } }, 1000);
+}
+function getTopDims(person,n){ return DIMENSIONS.map(d=>d.key).sort((a,b)=> person.pct[b]-person.pct[a]).slice(0,n); }
+function getBottomDims(person,n){ return DIMENSIONS.map(d=>d.key).sort((a,b)=> person.pct[a]-person.pct[b]).slice(0,n); }
+
+/* ============ BUILD RESULTS ============ */
+function buildResults(){
+  const person = state.people.self;
+  const mbti = computeMBTI(person.pct);
+  const top3 = getTopDims(person,3);
+  const archetype = getArchetype(top3);
+  person.resultData = { mbti, top3, archetype };
+
+  renderTopJourney('journeyResults','💼 Future');
+  document.getElementById('mbtiPill').textContent = mbti;
+  document.getElementById('mbtiFullname').textContent = mbtiFullLabel(mbti);
+  document.getElementById('archetypeName').textContent = archetype.name;
+  document.getElementById('archetypeDesc').textContent = archetype.desc;
+
+  const dimWrap = document.getElementById('dimensionsWrap'); dimWrap.innerHTML = '';
+  DIMENSIONS.forEach(d=>{
+    const row = document.createElement('div'); row.className = 'dim-row';
+    row.innerHTML = `<div class="dim-icon">${ICONS[d.icon]}</div>
+      <div class="dim-info"><div class="dim-label-row"><span>${d.label}</span><span>${person.pct[d.key]}%</span></div>
+      <div class="dim-bar-track"><div class="dim-bar-fill" style="width:${person.pct[d.key]}%;"></div></div></div>`;
+    dimWrap.appendChild(row);
+  });
+
+  let whyHtml = '';
+  top3.forEach(dimKey=>{
+    const list = person.contributions[dimKey].slice().sort((a,b)=>b.val-a.val);
+    if(list.length) whyHtml += `<p><b>${DIM_LABEL[dimKey]}</b> stood out most for you &mdash; it reflects ${WHY_FRAGMENT[dimKey]}. Your answer to <em>"${list[0].q}"</em> contributed strongly here.</p>`;
+  });
+  document.getElementById('whyText').innerHTML = whyHtml;
+
+  const top1 = top3[0];
+  const hiddenStrength = getTopDims(person,5)[3];
+  const recharge = person.pct.independence >= person.pct.socialEnergy ? 'You recharge best with quiet, solo time.' : 'You recharge best by being around people you enjoy.';
+  const adventureAvg = Math.round((person.pct.riskComfort + person.pct.adaptability + person.pct.curiosity)/3);
+  const adventureLabel = adventureAvg>=66 ? 'High' : adventureAvg>=40 ? 'Medium' : 'Low';
+  const essentials = top3.map(k=> WHY_FRAGMENT[k].replace('your ','').replace('how ','')).slice(0,3);
+  const extras = [
+    { title:'How You Work Best', body:`You tend to do your best work in ${WORK_ENV[top1]}.` },
+    { title:'Your Social Style', body: person.pct.socialEnergy>=60 ? 'Outgoing and easy to talk to &mdash; you draw energy from people.' : person.pct.independence>=60 ? 'Selective and low-key &mdash; a few close connections matter more than a big crowd.' : 'Balanced &mdash; comfortable with people, but just as happy on your own.' },
+    { title:'Your Hidden Strength', body: hiddenStrength ? `${DIM_LABEL[hiddenStrength]} quietly shapes more of your choices than you might realize.` : 'Your profile is unusually balanced across the board.' },
+    { title:'Your Recharge Style', body: recharge },
+    { title:'Your Adventure Level', body:`${adventureLabel} &mdash; based on your comfort with risk, change, and new experiences.` },
+    { title:'Your Perfect Day Essentials', body:`A little ${essentials.join(', ')} &mdash; that is what your ideal day tends to run on.` },
+  ];
+  document.getElementById('extrasGrid').innerHTML = extras.map(e=> `<div class="extra-card"><div class="extra-title">${e.title}</div><div class="extra-body">${e.body}</div></div>`).join('');
+
+  const scored = CAREERS.map(c=> ({ c, score:(person.pct[c.tags[0]]+person.pct[c.tags[1]])/2 })).sort((a,b)=>b.score-a.score);
+  const top8 = scored.slice(0,8).map(x=>x.c);
+  document.getElementById('careerTop').innerHTML = top8.map(c=> `
+    <div class="career-card"><div class="career-name-row"><span class="career-name">${c.name}</span><span class="career-cat">${c.category}</span></div>
+      <div class="career-field"><b>Why it may fit you:</b> ${careerWhy(c)}</div>
+      <div class="career-field"><b>Skills commonly useful:</b> ${careerSkills(c)}</div>
+      <div class="career-field"><b>Work style:</b> ${careerWorkStyle(c)}</div></div>`).join('');
+}
+
+/* ============ CAREER LIBRARY ============ */
+let activeCategory = CATEGORIES[0];
+function openCareerLibrary(){ renderCatTabs(); renderCatList(); goTo('screen-careers'); }
+function renderCatTabs(){ document.getElementById('catTabs').innerHTML = CATEGORIES.map(cat=> `<span class="cat-tab ${cat===activeCategory?'active':''}" onclick="selectCategory('${cat.replace(/'/g,"\\'")}')">${cat}</span>`).join(''); }
+function selectCategory(cat){ activeCategory = cat; renderCatTabs(); renderCatList(); }
+function renderCatList(){
+  const list = CAREERS.filter(c=> c.category===activeCategory);
+  document.getElementById('catList').innerHTML = list.map((c,i)=> `
+    <div class="lib-career" id="lib-${i}" onclick="toggleLib(${i})">
+      <div class="lib-career-name">${c.name} <span>▾</span></div>
+      <div class="lib-career-detail">
+        <div><b>Why it may fit you:</b> ${careerWhy(c)}</div>
+        <div><b>Skills commonly useful:</b> ${careerSkills(c)}</div>
+        <div><b>Work style:</b> ${careerWorkStyle(c)}</div>
+        <div style="margin-top:4px; color:var(--ink-soft); font-size:0.78rem;">Explore if interested &mdash; not a guarantee of fit.</div>
+      </div></div>`).join('');
+}
+function toggleLib(i){ document.getElementById('lib-'+i).classList.toggle('open'); }
+
+/* ============ GROWTH MAP ============ */
+function showGrowthMap(){
+  const person = state.people.self;
+  renderTopJourney('journeyGrowth','🌱 Growth');
+  const bottom3 = getBottomDims(person,3);
+  document.getElementById('growthCards').innerHTML = bottom3.map((dimKey,i)=>{
+    const g = GROWTH_MAP[dimKey];
+    return `<div class="growth-card" style="background:${GROWTH_THEMES[i%GROWTH_THEMES.length]};">
+      <div class="growth-title">🌱 ${g.title}</div>
+      <div class="growth-body">${g.body}</div>
+      <div class="growth-challenge">Try this: ${g.challenge}</div>
+    </div>`;
+  }).join('');
+  goTo('screen-growth');
+}
+
+/* ============ DAY FLOWCHART ============ */
+function pickFlowText(stage, pct){
+  const dims = Object.keys(stage.dims);
+  const best = dims.sort((a,b)=> pct[b]-pct[a])[0];
+  return { dim:best, text:stage.dims[best] };
+}
+function showPerfectDay(){
+  const person = state.people.self;
+  renderTopJourney('journeyDay','🌈 Your Day');
+  document.getElementById('perfectDayTitle').textContent = person.name ? `How Should ${person.name} Spend the Day?` : 'How Should You Spend Your Day?';
+  const picks = FLOW_STAGES.map(stage=> ({ stage, pick: pickFlowText(stage, person.pct) }));
+  person.resultData.flow = picks;
+
+  document.getElementById('flowWrap').innerHTML = picks.map((p,i)=>{
+    const [c1,c2] = FLOW_THEMES[i % FLOW_THEMES.length].split('|');
+    const connector = i < picks.length-1 ? `<div class="flow-connector">↓</div>` : '';
+    return `<div class="flow-node" id="flow-${i}" onclick="toggleFlow(${i})">
+      <div class="flow-node-head">
+        <div class="flow-emoji" style="background:linear-gradient(135deg, ${c1}, ${c2});">${p.stage.emoji}</div>
+        <div><div class="flow-stage">${p.stage.label}</div><div class="flow-text">${p.pick.text}</div></div>
+      </div>
+      <div class="flow-tag">→ powered by your ${DIM_LABEL[p.pick.dim]}</div>
+    </div>${connector}`;
+  }).join('');
+
+  document.getElementById('quoteCard').textContent = '"' + QUOTES[person.resultData.top3[0]] + '"';
+  goTo('screen-perfectday');
+}
+function toggleFlow(i){ document.getElementById('flow-'+i).classList.toggle('open'); }
+
+/* ============ CHANGE ONE CHOICE ============ */
+function openChangeOne(returnTo){
+  const person = P();
+  const box = document.getElementById('changeModalBox');
+  box.innerHTML = `<h3 style="margin-bottom:12px;">Change one choice</h3>` +
+    QUESTIONS.map((q,i)=> `<div class="modal-q-item" onclick="editAnswer(${i},'${returnTo}')">
+      <div class="modal-q-prompt">${i+1}. ${q.prompt}</div>
+      <div class="modal-q-answer">Current: ${person.answers[i]!==null ? q.options[person.answers[i]].text : '(unanswered)'}</div>
+    </div>`).join('') + `<div class="btn-row" style="margin-top:14px;"><button class="btn secondary small" onclick="closeChangeModal()">Close</button></div>`;
+  document.getElementById('changeModal').classList.add('active');
+}
+function editAnswer(qi, returnTo){
+  const person = P(); const q = QUESTIONS[qi];
+  const box = document.getElementById('changeModalBox');
+  box.innerHTML = `<h3 style="margin-bottom:12px;">${q.prompt}</h3><div class="options modal-options">` +
+    q.options.map((opt,oi)=> `<button class="option-btn ${person.answers[qi]===oi?'chosen':''}" onclick="applyAnswerChange(${qi},${oi},'${returnTo}')">${opt.text}</button>`).join('') +
+    `</div><div class="btn-row" style="margin-top:10px;"><button class="btn ghost small" onclick="openChangeOne('${returnTo}')">← Back to list</button></div>`;
+}
+function applyAnswerChange(qi, oi, returnTo){
+  P().answers[qi] = oi;
+  computeScores(P());
+  closeChangeModal();
+  buildResults();
+  if(returnTo==='results') goTo('screen-results');
+  else if(returnTo==='growth') showGrowthMap();
+  else showPerfectDay();
+}
+function closeChangeModal(){ document.getElementById('changeModal').classList.remove('active'); }
+
+/* ============ HERO ARC ============ */
+(function renderHeroArc(){
+  const el = document.getElementById('heroArc'); if(!el) return;
+  el.innerHTML = `<svg viewBox="0 0 320 120" width="100%" height="100">
+    <path d="M20 100 Q160 -10 300 100" stroke="#CBB8E8" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="2 10"/>
+    <circle cx="45" cy="88" r="7" fill="#FBEAAE"/><circle cx="120" cy="30" r="7" fill="#F8D2B4"/>
+    <circle cx="200" cy="30" r="7" fill="#C9DFC5"/><circle cx="275" cy="88" r="7" fill="#F6B8A2"/>
+  </svg>`;
+})();
+
+/* ============ FRIEND MATCH ============ */
+function startFriendMatch(){
+  const fname = prompt("What is your friend's name?");
+  state.people.friend = newPerson();
+  state.people.friend.name = (fname && fname.trim()) || 'Your Friend';
+  state.active = 'friend'; currentQ = 0;
+  goTo('screen-quiz'); renderQuestion();
+}
+function buildMatchResults(){
+  const a = state.people.self, b = state.people.friend;
+  if(!a.resultData.mbti) buildResults();
+  const mbtiB = computeMBTI(b.pct); const top3B = getTopDims(b,3);
+  b.resultData = { mbti:mbtiB, top3:top3B, archetype:getArchetype(top3B) };
+  document.getElementById('matchNameA').textContent = `${a.name || 'You'} (${a.resultData.mbti})`;
+  document.getElementById('matchNameB').textContent = `${b.name} (${mbtiB})`;
+  document.getElementById('matchBars').innerHTML = DIMENSIONS.map(d=> `
+    <div class="compare-row"><div class="compare-label">${d.label}</div>
+      <div class="compare-bars">
+        <div class="compare-bar-track"><div class="compare-bar-fill-a" style="width:${a.pct[d.key]}%;"></div></div>
+        <div class="compare-bar-track"><div class="compare-bar-fill-b" style="width:${b.pct[d.key]}%;"></div></div>
+      </div></div>`).join('');
+  const shared = DIMENSIONS.filter(d=> a.pct[d.key]>=60 && b.pct[d.key]>=60).map(d=>d.label);
+  document.getElementById('matchShared').innerHTML = shared.length
+    ? `You are both strong in <b>${shared.join(', ')}</b> &mdash; that is likely common ground between you.`
+    : `Your strongest traits do not overlap much &mdash; you likely bring quite different strengths to the table.`;
+  const diffs = DIMENSIONS.map(d=> ({label:d.label, gap:Math.abs(a.pct[d.key]-b.pct[d.key])})).sort((x,y)=>y.gap-x.gap).slice(0,2);
+  document.getElementById('matchDiff').innerHTML = `Your biggest differences show up in <b>${diffs.map(d=>d.label).join(' and ')}</b> &mdash; a good sign you balance each other out rather than clash.`;
+  state.active = 'self';
+}
+
+/* ============ SHAREABLE CARD ============ */
+function renderShareCard(){
+  goTo('screen-card');
+  const person = state.people.self;
+  const canvas = document.getElementById('shareCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+
+  const grad = ctx.createLinearGradient(0,0,W,H);
+  grad.addColorStop(0, '#F8D2B4'); grad.addColorStop(0.35, '#F6C9D6'); grad.addColorStop(0.7,'#CBB8E8'); grad.addColorStop(1, '#BEE3EE');
+  ctx.fillStyle = grad; roundRect(ctx,0,0,W,H,28); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,0.9)'; roundRect(ctx,24,24,W-48,H-48,24); ctx.fill();
+
+  ctx.textAlign = 'center';
+  ctx.font = '600 15px Quicksand, sans-serif'; ctx.fillStyle = '#B4708A';
+  ctx.fillText('MY KIND OF DAY 🦋', W/2, 68);
+
+  ctx.font = '700 30px Fredoka, sans-serif'; ctx.fillStyle = '#4A3F4E';
+  ctx.fillText(`${person.name || 'You'}'s Kind of Day 🦋`, W/2, 108);
+
+  ctx.font = '700 38px Fredoka, sans-serif';
+  ctx.fillText(person.resultData.mbti, W/2, 158);
+
+  ctx.font = '500 14px Quicksand, sans-serif'; ctx.fillStyle = '#6E6273';
+  ctx.fillText(mbtiFullLabel(person.resultData.mbti), W/2, 180);
+
+  ctx.font = '600 24px Fredoka, sans-serif'; ctx.fillStyle = '#4A3F4E';
+  wrapText(ctx, person.resultData.archetype.name, W/2, 220, W-140, 28);
+
+  ctx.font = '400 15px Quicksand, sans-serif'; ctx.fillStyle = '#6E6273';
+  wrapText(ctx, person.resultData.archetype.desc, W/2, 266, W-140, 22);
+
+  let y = 380;
+  ctx.textAlign = 'left';
+  person.resultData.top3.forEach(dimKey=>{
+    ctx.font = '600 14px Quicksand, sans-serif'; ctx.fillStyle = '#4A3F4E';
+    ctx.fillText(`${DIM_LABEL[dimKey]} — ${person.pct[dimKey]}%`, 70, y);
+    ctx.fillStyle = '#F3EAE0'; roundRect(ctx,70,y+10,W-140,10,5); ctx.fill();
+    ctx.fillStyle = '#C9DFC5'; roundRect(ctx,70,y+10,(W-140)*(person.pct[dimKey]/100),10,5); ctx.fill();
+    y += 50;
+  });
+
+  const scored = CAREERS.map(c=>({c,score:(person.pct[c.tags[0]]+person.pct[c.tags[1]])/2})).sort((a,b)=>b.score-a.score);
+  ctx.font = '600 14px Quicksand, sans-serif'; ctx.fillStyle = '#B4708A';
+  ctx.fillText('CAREER HIGHLIGHTS', 70, y+10);
+  ctx.font = '400 14px Quicksand, sans-serif'; ctx.fillStyle = '#4A3F4E';
+  ctx.fillText(scored.slice(0,3).map(x=>x.c.name).join('  •  '), 70, y+32);
+
+  ctx.textAlign = 'center';
+  ctx.font = 'italic 500 16px Quicksand, sans-serif'; ctx.fillStyle = '#4A3F4E';
+  wrapText(ctx, '"' + QUOTES[person.resultData.top3[0]] + '"', W/2, y+80, W-120, 22);
+
+  ctx.font = '600 13px Quicksand, sans-serif'; ctx.fillStyle = '#B4708A';
+  ctx.fillText('🦋 mykindofday.game 🦋', W/2, H-40);
+
+  document.getElementById('downloadBtn').onclick = function(){
+    const link = document.createElement('a');
+    link.download = (person.name ? person.name.replace(/\s+/g,'-').toLowerCase()+'-' : '') + 'my-kind-of-day.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  };
+}
+function roundRect(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function wrapText(ctx,text,x,y,maxWidth,lineHeight){
+  const words = text.split(' '); let line=''; let curY=y;
+  for(let n=0;n<words.length;n++){
+    const testLine = line + words[n] + ' ';
+    if(ctx.measureText(testLine).width > maxWidth && n>0){ ctx.fillText(line,x,curY); line=words[n]+' '; curY+=lineHeight; }
+    else line = testLine;
+  }
+  ctx.fillText(line,x,curY);
+}
+</script>
+</body>
+</html>
